@@ -47,8 +47,10 @@ class PessoaController {
 
         if (this.indiceEdicao === null) {
             this.pessoas.push(aluno);
+            console.log("Aluno cadastrado:", aluno.toString());
         } else {
             this.pessoas[this.indiceEdicao] = aluno;
+            console.log("Aluno atualizado:", aluno.toString());
         }
         console.log(this.pessoas);
         this.buscarAlunos();
@@ -96,6 +98,7 @@ class PessoaController {
     editar(indice) {
         const aluno = this.pessoas[indice];
         this.indiceEdicao = indice;
+        console.log("Editando aluno:", aluno.toString());
         for (const campo of ["nome", "idade", "curso"]) {
             document.getElementById(campo).value = aluno[campo];
         }
@@ -109,7 +112,9 @@ class PessoaController {
     }
 
     excluir(indice) {
+        const aluno = this.pessoas[indice];
         this.pessoas.splice(indice, 1);
+        console.log("Aluno excluído:", aluno.toString());
         if (this.indiceEdicao === indice) {
             this.cancelarEdicao();
         } else if (this.indiceEdicao !== null && indice < this.indiceEdicao) {
