@@ -1,3 +1,21 @@
+class Aluno {
+    constructor(nome, idade, curso, notaFinal, genero) {
+        this.nome = nome;
+        this.idade = idade;
+        this.curso = curso;
+        this.notaFinal = notaFinal;
+        this.genero = genero;
+    }
+
+    isAprovado() {
+        return this.notaFinal >= 7;
+    }
+
+    toString() {
+        return `Nome: ${this.nome} | Idade: ${this.idade} | Curso: ${this.curso} | Nota Final: ${this.notaFinal} | Sexo: ${this.genero}`;
+    }
+}
+
 class PessoaController {
     constructor() {
         this.pessoas = [];
@@ -23,14 +41,14 @@ class PessoaController {
         const nome = document.getElementById("nome").value.trim();
         const idade = document.getElementById("idade").valueAsNumber;
         const curso = document.getElementById("curso").value;
-        const nota = document.getElementById("nota").valueAsNumber;
+        const notaFinal = document.getElementById("nota").valueAsNumber;
         const genero = this.formulario.querySelector('input[name="sexo"]:checked').value;
-        const pessoa = { nome, idade, curso, nota, genero };// Cria um objeto pessoa com os valores do formulário
+        const aluno = new Aluno(nome, idade, curso, notaFinal, genero);
 
         if (this.indiceEdicao === null) {
-            this.pessoas.push(pessoa);
+            this.pessoas.push(aluno);
         } else {
-            this.pessoas[this.indiceEdicao] = pessoa;
+            this.pessoas[this.indiceEdicao] = aluno;
         }
         console.log(this.pessoas);
         this.buscarAlunos();
@@ -43,11 +61,17 @@ class PessoaController {
 
         this.pessoas.forEach((aluno, indice) => {
             const linha = document.createElement("tr");
-            for (const campo of ["nome", "idade", "curso", "nota", "genero"]) {
+            for (const campo of ["nome", "idade", "curso", "notaFinal", "genero"]) {
                 const celula = document.createElement("td");
                 celula.textContent = aluno[campo];
                 linha.appendChild(celula);
             }
+            const situacao = document.createElement("td");
+            const aprovado = aluno.isAprovado();
+            situacao.textContent = aprovado ? "Aprovado" : "Reprovado";
+            situacao.className = aprovado ? "text-success fw-bold" : "text-danger fw-bold";
+            linha.appendChild(situacao);
+
             const acoes = document.createElement("td");
             const grupo = document.createElement("div");
             grupo.className = "d-flex gap-2";
@@ -72,9 +96,10 @@ class PessoaController {
     editar(indice) {
         const aluno = this.pessoas[indice];
         this.indiceEdicao = indice;
-        for (const campo of ["nome", "idade", "curso", "nota"]) {
+        for (const campo of ["nome", "idade", "curso"]) {
             document.getElementById(campo).value = aluno[campo];
         }
+        document.getElementById("nota").value = aluno.notaFinal;
         for (const radio of this.formulario.querySelectorAll('input[name="sexo"]')) {
             radio.checked = radio.value === aluno.genero;
         }
