@@ -69,7 +69,7 @@
                             </div>
                             <div class="mb-3">
                                 <label for="nota" class="form-label">Nota Final :</label>
-                                <input type="number" class="form-control" id="nota" name="nota" placeholder="Ex.: 8" required>
+                                <input type="number" class="form-control"  step="0.01" id="nota" name="nota" placeholder="Ex.: 8" required>
                             </div>
                             <div class="mb-3">
                                 <label class="form-label">Sexo :</label>
@@ -110,6 +110,28 @@
                 </thead>
                 <tbody id="listaAlunos"></tbody>
             </table>
+        </div>
+    </div>
+    <div class="mt-5" id="relatoriosAlunos">
+        <h2>Relatórios dos alunos</h2>
+        <div class="row g-4">
+            <div class="col-12 col-md-6">
+                <h4>Alunos aprovados</h4>
+                <ul id="listaAprovados"></ul>
+            </div>
+            <div class="col-12 col-md-6">
+                <h4>Médias</h4>
+                <p>Média das notas finais: <span id="mediaNotas">—</span></p>
+                <p>Média das idades: <span id="mediaIdades">—</span></p>
+            </div>
+            <div class="col-12 col-md-6">
+                <h4>Nomes em ordem alfabética</h4>
+                <ul id="nomesOrdenados"></ul>
+            </div>
+            <div class="col-12 col-md-6">
+                <h4>Quantidade de alunos por curso</h4>
+                <ul id="quantidadePorCurso"></ul>
+            </div>
         </div>
     </div>
     </div>

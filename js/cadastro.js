@@ -94,6 +94,7 @@ class PessoaController {
         status.textContent = this.pessoas.length === 0
             ? "Nenhum aluno cadastrado nesta página."
             : `${this.pessoas.length} aluno(s) encontrado(s).`;
+        this.atualizarRelatorios();
     }
     editar(indice) {
         const aluno = this.pessoas[indice];
@@ -128,6 +129,42 @@ class PessoaController {
         this.formulario.reset();
         document.getElementById("btnCadastrar").textContent = "Cadastrar";
         document.getElementById("btnCancelarEdicao").hidden = true;
+    }
+    atualizarRelatorios() {
+        const aprovados = this.pessoas.filter((aluno) => aluno.isAprovado());
+        this.preencherLista("listaAprovados", aprovados.map((aluno) => `${aluno.nome} — Nota: ${aluno.notaFinal}`));
+
+        const quantidade = this.pessoas.length;
+        const somaNotas = this.pessoas.reduce((soma, aluno) => soma + aluno.notaFinal, 0);
+        const somaIdades = this.pessoas.reduce((soma, aluno) => soma + aluno.idade, 0);
+        document.getElementById("mediaNotas").textContent = quantidade === 0
+            ? "—" : (somaNotas / quantidade).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        document.getElementById("mediaIdades").textContent = quantidade === 0
+            ? "—" : (somaIdades / quantidade).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+        const nomes = this.pessoas.map((aluno) => aluno.nome)
+            .sort((a, b) => a.localeCompare(b, "pt-BR"));
+        this.preencherLista("nomesOrdenados", nomes);
+
+        const porCurso = this.pessoas.reduce((contagem, aluno) => {
+            contagem.set(aluno.curso, (contagem.get(aluno.curso) || 0) + 1);
+            return contagem;
+        }, new Map());
+        const cursos = Array.from(porCurso, ([curso, total]) => `${curso}: ${total}`);
+        this.preencherLista("quantidadePorCurso", cursos);
+    }
+
+    preencherLista(id, itens) {
+        const lista = document.getElementById(id);
+        lista.replaceChildren();
+        if (itens.length === 0) {
+            itens = ["Nenhum aluno para exibir."];
+        }
+        itens.forEach((texto) => {
+            const item = document.createElement("li");
+            item.textContent = texto;
+            lista.appendChild(item);
+        });
     }
 }
 
